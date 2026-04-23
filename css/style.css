@@ -1,0 +1,869 @@
+/* Variabel Warna Soft */
+:root {
+    --bg-color: #ffffff;      /* Soft grey/white */
+    --accent-color: #a8bfa1;  /* Sage Green Soft */
+    --text-dark: #4a4a4a;
+    --text-light: #8e8e8e;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth; /* Membuat efek scroll halus */
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh; /* Agar footer tetap di bawah meski konten sedikit */
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+}
+
+
+
+/* Navbar */
+
+.navbar {
+    background: transparent !important;
+    backdrop-filter: blur(5px);
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+}
+
+/* Warna link navbar agar kontras dengan background gelap slider */
+.nav-links li a {
+    color: #000000 !important; 
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+    font-weight: 500;
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between; /* Mendorong logo ke kiri & menu ke kanan */
+    align-items: center;
+    width: 100%;            /* Menggunakan lebar penuh layar */
+    max-width: none;        /* Menghapus batasan 1200px agar bisa ke pojok */
+    padding: 20px 4%;       /* Memberi sedikit ruang agar tidak menempel sekali ke pinggir */
+    box-sizing: border-box;
+}
+
+/* Tombol CTA di Navbar */
+.nav-cta {
+    background: #a8bfa1 !important;
+    color: #fff !important;
+    padding: 8px 20px !important;
+    border-radius: 50px;
+    font-weight: bold;
+    box-shadow: 0 4px 15px rgba(168, 191, 161, 0.4);
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    gap: 10px;              /* Memberi jarak antar tombol */
+}
+
+.nav-links li {
+    margin-left: 25px; /* Memberi jarak antar tombol menu */
+}
+
+.nav-links li a {
+    text-decoration: none;
+    color: #ffffff;
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: 0.3s;
+}
+
+.nav-links li a:hover {
+    color: #a8bfa1; /* Warna sage green saat hover */
+}
+
+.logo {
+    color: #b1b1b1 !important;
+    font-weight: bold;
+    font-size: 1.5rem;
+}
+
+.logo span {
+    color: #a8bfa1;
+}
+
+.navbar ul li a {
+    text-decoration: none;
+    color: var(--text-dark);
+    font-size: 0.9rem;
+    font-weight: 400;
+    transition: 0.3s;
+}
+.navbar ul li a:hover { color: var(--accent-color); }
+
+/* Gaya Tombol di Navbar */
+.nav-btn {
+    font-family: 'Poppins', sans-serif; /* Font seragam */
+    background: #a8bfa1 !important;     /* Warna Sage Green */
+    color: #ffffff !important;
+    padding: 10px 24px !important;      /* Ukuran tombol lebih proporsional */
+    border-radius: 50px;
+    font-weight: 500;
+    font-size: 0.9rem;
+    text-decoration: none;
+    transition: 0.3s;
+    display: inline-block;
+}
+
+.nav-btn:hover {
+    background: #8fa389 !important;     /* Warna sedikit lebih gelap saat hover */
+    transform: translateY(-2px);
+}
+/* Animasi Muncul */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.hero-text {
+    animation: fadeInUp 1.2s ease-out;
+    z-index: 5; /* Pastikan di atas overlay */
+}
+
+/* Hero Section */
+.hero {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 0 8%;
+    background-color: #f8f9f8;
+}
+
+.hero-text h1 {
+    font-size: 3.5rem;
+    color: #fff; /* Paksa warna putih */
+    margin-bottom: 1rem;
+    text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+}
+
+.hero-text p {
+    color: #e0e0e0;
+    font-size: 1.1rem;
+    margin-bottom: 2rem;
+}
+
+/* Tombol Menu Baru */
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+}
+
+.hero h1 span { color: var(--accent-color); }
+
+.hero-action-area {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.btn-hero-large {
+    padding: 20px 40px;
+    font-size: 1.3rem;
+    font-weight: bold;
+    text-align: center;
+    border-radius: 12px;
+    text-decoration: none;
+    transition: 0.3s;
+    background: #a8bfa1; /* Warna Sage */
+    color: white;
+    border: 2px solid #a8bfa1;
+}
+
+.btn-hero-large.outline {
+    background: transparent;
+    color: #a8bfa1;
+}
+
+.btn-outline {
+    padding: 12px 25px;
+    border: 2px solid #a8bfa1;
+    color: #a8bfa1;
+    text-decoration: none;
+    border-radius: 5px;
+    transition: 0.3s;
+    font-weight: 600;
+}
+
+.btn-outline:hover {
+    background: #a8bfa1;
+    color: #fff;
+}
+
+/* Slider Container */
+.hero {
+    position: relative;
+    min-height: 100vh; /* Memenuhi tinggi layar */
+    margin-top: -80px; /* Menarik hero ke atas navbar (sesuaikan dengan tinggi navbar anda) */
+    padding-top: 80px; /* Memberi ruang agar teks tidak tertutup navbar */
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    background-color: #000;
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to right, rgba(0,0,0,0.7) 30%, rgba(0,0,0,0.3) 100%);
+    z-index: 2;
+}
+
+.hero-slider {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+.slide {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    opacity: 0;
+    transition: opacity 1.5s ease-in-out;
+}
+
+.slide.active {
+    opacity: 0.6; /* Gambar terlihat tapi tetap gelap agar teks putih kontras */
+}
+
+/* Memastikan konten hero berada di atas slider */
+.hero-container {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 5%;
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Membagi dua sisi: Teks dan Tombol */
+    align-items: center;
+    gap: 50px;
+}
+
+/* Overlay agar gambar tidak terlalu terang */
+.hero::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* Gradient dari hitam transparan di kiri ke bening di kanan */
+    background: linear-gradient(to right, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.2) 100%);
+    z-index: 1;
+}
+
+/* Container Umum Section */
+.section-container {
+    padding: 100px 8%;
+    background-color: #fcfdfc; /* Menggunakan warna soft white/sage sangat muda */
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.pre-title {
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 0.75rem;
+    color: #a8bfa1;
+    font-weight: 600;
+}
+
+.section-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    color: #333;
+    margin-top: 10px;
+}
+
+.divider {
+    width: 60px;
+    height: 3px;
+    background-color: #a8bfa1;
+    margin: 20px auto;
+}
+
+.section-title h2 {
+    font-size: 2rem;
+    margin-bottom: 10px;
+    font-weight: 300;
+}
+
+
+.line {
+    width: 50px;
+    height: 2px;
+    background: var(--accent-color);
+    margin: 0 auto 40px;
+}
+
+.hero-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    gap: 50px;
+}
+
+.hero-text {
+    flex: 1;
+}
+
+.highlight {
+    color: #a8bfa1;
+    font-family: 'Playfair Display', serif;
+}
+
+
+/* Map Placeholder */
+.map-placeholder {
+    width: 100%;
+    height: 400px;
+    background-color: #e2e8e2;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 15px;
+    color: var(--text-light);
+}
+
+#mapLeaflet {
+    z-index: 1; /* Agar tidak menutupi navbar saat discroll */
+    border: 2px solid var(--accent-color);
+}
+
+.info.legend img {
+    background: rgba(255, 255, 255, 0.8);
+    padding: 5px;
+    border-radius: 5px;
+}
+
+/* --- Category Section --- */
+.category-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    margin-top: 20px;
+}
+
+.category-card {
+    background: #ffffff;
+    padding: 40px 30px;
+    border-radius: 20px;
+    text-align: left; /* Gaya minimalis seringkali lebih bagus rata kiri */
+    border: 1px solid #f0f0f0;
+    transition: all 0.3s ease;
+}
+
+.category-card:hover {
+    border-color: #a8bfa1;
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(168, 191, 161, 0.1);
+}
+
+.category-card.active {
+    background-color: #f4f7f3; /* Warna soft sage sangat muda */
+    border-color: #a8bfa1;
+}
+
+.category-icon {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+    display: block;
+}
+
+.category-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+    color: #333;
+}
+
+.category-card p {
+    font-size: 0.9rem;
+    color: #777;
+    margin-bottom: 25px;
+    line-height: 1.6;
+}
+
+.link-small {
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #a8bfa1;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+
+
+/* Container hasil klik kategori */
+.kuliner-result-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 25px;
+    margin-top: 50px;
+}
+
+.item-card {
+    background: #fff;
+    border-radius: 15px;
+    overflow: hidden;
+    border: 1px solid #f0f0f0;
+    transition: 0.3s;
+}
+
+/* Link gambar diarahkan ke Map */
+.item-card a {
+    display: block;
+    cursor: pointer;
+}
+
+.item-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.item-info {
+    padding: 20px;
+    text-align: left;
+}
+
+.item-info h4 {
+    margin-bottom: 5px;
+    color: #333;
+}
+
+.item-info p {
+    font-size: 0.85rem;
+    color: #888;
+}
+
+
+
+/* Team Grid */
+.bg-soft {
+    background-color: #fcfdfc;
+}
+
+/* --- TAMPILAN 5 ORANG SATU BARIS (RESPONSIF) --- */
+
+.team-grid {
+    display: flex;
+    flex-wrap: nowrap;        /* Paksa tetap satu baris */
+    justify-content: center;  /* Posisi tengah */
+    align-items: flex-start;  /* Rata atas */
+    gap: 1.5%;                /* Jarak antar kartu menggunakan persen agar fleksibel */
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px 0;
+    overflow-x: auto;         /* Jika di HP layar sempit, bisa discroll */
+}
+
+/* Sembunyikan scrollbar untuk Chrome/Safari/Opera */
+.team-grid::-webkit-scrollbar {
+    display: none;
+}
+
+.team-card {
+    /* RUMUS: 100% dibagi 5 orang = 20%. Kita pakai 18% agar ada sisa untuk jarak (gap) */
+    flex: 0 0 18.5%;          
+    width: 18.5%;             
+    
+    /* Style lainnya tetap sama */
+    background: #ffffff;
+    padding: 20px 10px;       /* Padding dikurangi sedikit agar muat */
+    border-radius: 20px;
+    text-align: center;
+    transition: all 0.4s ease;
+    border: 1px solid rgba(168, 191, 161, 0.2);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.03);
+    position: relative;
+    overflow: hidden;
+}
+
+.team-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(168, 191, 161, 0.25);
+    border-color: #a8bfa1;
+    z-index: 10;
+}
+
+.team-card::before {
+    content: '';
+    position: absolute;
+    top: -50px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 150px;
+    height: 150px;
+    background: linear-gradient(to bottom, #eff5ee, #ffffff);
+    border-radius: 50%;
+    z-index: 0;
+    transition: 0.4s;
+}
+
+.team-card:hover::before {
+    width: 100%; /* Latar belakang meluas saat hover */
+    height: 100%;
+    top: 0;
+    border-radius: 25px;
+    background: linear-gradient(to bottom, #f4f9f3, #ffffff);
+}
+
+.member-img {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    margin: 0 auto 15px;
+    position: relative;
+    z-index: 1; /* Di atas dekorasi background */
+    padding: 3px; /* Jarak antara foto dan border */
+    background: #fff;
+    border: 2px solid #a8bfa1; /* Ring warna sage */
+    transition: 0.4s;
+}
+
+.team-card:hover .member-img {
+    transform: scale(1.05); /* Foto membesar sedikit */
+    border-color: #8fa389;
+}
+
+.member-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.team-card h3 {
+    font-size: 0.95rem; 
+    margin-bottom: 5px;
+    color: #333;
+    font-weight: 700;
+    white-space: nowrap;      /* Mencegah nama turun ke baris kedua */
+    overflow: hidden;         /* Potong jika nama terlalu panjang */
+    text-overflow: ellipsis;  /* Tambahkan '...' jika nama kepanjangan */
+}
+
+.team-card p {
+    font-size: 0.85rem;
+    color: #a8bfa1;
+    font-weight: 500;
+}
+
+/* Styling untuk NIM agar seperti Badge/Label */
+.nim-badge {
+    position: relative;
+    z-index: 1;
+    display: inline-block;
+    background-color: #eaf2e9; /* Hijau sangat muda */
+    color: #5d7a58;            /* Teks hijau tua */
+    padding: 6px 18px;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    margin-bottom: 15px;
+}
+
+/* Garis pemisah kecil */
+.team-divider {
+    width: 20px;
+    height: 2px;
+    background-color: #a8bfa1;
+    margin: 10px auto;
+    border-radius: 2px;
+    position: relative;
+    z-index: 1;
+}
+
+/* Ikon Sosial Media (Dummy/Visual Saja) */
+.team-social {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    opacity: 0.7;
+    margin-top: 5px;
+}
+
+.social-dot {
+    width: 6px;
+    height: 6px;
+    background-color: #cbd5cb;
+    border-radius: 50%;
+    transition: 0.3s;
+}
+
+.team-card:hover .social-dot {
+    background-color: #a8bfa1;
+    transform: scale(1.2);
+}
+
+/* --- Gallery Gambar Hero --- */
+.hero-image-gallery {
+    flex: 1;
+    display: flex;
+    position: relative;
+    height: 400px;
+    justify-content: center;
+    align-items: center;
+}
+
+.img-wrapper {
+    overflow: hidden;
+    border-radius: 20px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+}
+
+.main-img {
+    width: 300px;
+    height: 400px;
+    z-index: 2;
+}
+
+.sub-img {
+    width: 200px;
+    height: 250px;
+    position: absolute;
+    right: 0;
+    bottom: -20px;
+    z-index: 3;
+    border: 5px solid #fff; /* Memberi kesan tumpukan/layer */
+}
+
+.img-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Agar gambar tidak gepeng */
+    transition: transform 0.5s ease;
+}
+
+.img-wrapper img:hover {
+    transform: scale(1.1);
+}
+
+.map-wrapper {
+    border-radius: 30px;
+    overflow: hidden;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.05);
+    border: 1px solid #f0f0f0;
+}
+
+/* Update pada style.css */
+.minimal-footer {
+    width: 100%;             /* Lebar Penuh */
+    padding: 20px 0;         /* Tinggi footer */
+    background-color: #a8bfa1; /* Warna Sage Green (Ganti kode warna jika perlu) */
+    color: #ffffff;          /* Teks Putih */
+    text-align: center;
+    margin-top: auto;        /* Dorong footer ke paling bawah */
+    position: relative;
+    z-index: 100;
+}
+
+.minimal-footer p {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.9rem;
+    color: #ffffff; 
+}
+
+.minimal-footer span {
+    font-weight: bold;
+}
+
+
+/* Pastikan elemen Leaflet tidak tumpang tindih dengan Navbar */
+.leaflet-top, .leaflet-bottom {
+    z-index: 500 !important;
+}
+
+
+/* Container pembungkus agar peta terlihat seperti frame gallery */
+.map-wrapper-minimal {
+    max-width: 1000px; /* Lebar maksimal agar tidak terlalu lebar di layar besar */
+    margin: 0 auto;    /* Memposisikan peta di tengah secara horizontal */
+    padding: 15px;
+    background-color: #ffffff;
+    border-radius: 30px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.03); /* Bayangan yang sangat halus */
+    border: 1px solid #f0f0f0;
+}
+
+/* Ukuran Peta Leaflet */
+/* Pastikan ID map memiliki dimensi yang jelas */
+#map {
+    width: 100%;
+    height: 500px; /* Tinggi mutlak wajib ada */
+    z-index: 1;    /* Di bawah navbar */
+}
+
+.map-wrapper-minimal {
+    position: relative;
+    padding: 10px;
+    background: #fff;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    margin-bottom: 50px;
+}
+
+/* Supaya koordinat tidak melayang berantakan */
+.lat-lng-display {
+    background: rgba(255, 255, 255, 0.9);
+    padding: 5px 10px;
+    border: 1px solid #ccc;
+    font-size: 11px;
+    border-radius: 4px;
+}
+
+/* Mengatur posisi kontrol leaflet (Materi 9) */
+.leaflet-container {
+    overflow: hidden;
+}
+
+/* Style tambahan untuk Mata Angin agar cocok dengan tema soft (Materi 9) */
+.info.legend img {
+    background: rgba(255, 255, 255, 0.9);
+    padding: 10px;
+    border-radius: 15px;
+    border: 1px solid #eee;
+}
+
+/* Style untuk tampilan Koordinat di pojok kanan bawah */
+.lat-lng-display {
+    background: rgba(255, 255, 255, 0.8);
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-size: 11px;
+    font-weight: bold;
+    color: #333;
+    border: 1px solid #ccc;
+    margin-bottom: 5px;
+}
+
+/* Pastikan MiniMap tidak tertutup */
+.leaflet-control-minimap {
+    border: 3px solid #fff;
+    box-shadow: 0 0 15px rgba(0,0,0,0.2);
+    border-radius: 10px;
+}
+
+/* Perbaikan agar tile peta tidak pecah */
+.leaflet-container img {
+    max-width: none !important;
+    max-height: none !important;
+}
+
+/* Pastikan container memiliki tinggi yang jelas */
+#map {
+    height: 500px;
+    width: 100%;
+    z-index: 1;
+}
+
+/* --- Styling Daftar Hasil Kuliner --- */
+.kuliner-result-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    margin: 40px auto;
+    max-width: 1200px;
+    padding: 0 20px;
+}
+
+.item-card {
+    background: #fff;
+    border-radius: 15px;
+    overflow: hidden;
+    border: 1px solid #f0f0f0;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    transition: transform 0.3s ease;
+}
+
+.item-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 20px rgba(168, 191, 161, 0.2);
+}
+
+.item-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    cursor: pointer;
+}
+
+.item-info {
+    padding: 20px;
+}
+
+.item-info h4 {
+    margin-bottom: 10px;
+    color: #333;
+}
+
+/* --- Perbaikan Peta Leaflet --- */
+.leaflet-container img {
+    max-width: none !important; /* Menghindari tile peta pecah karena CSS global */
+}
+
+.lat-lng-display {
+    background: rgba(255, 255, 255, 0.9);
+    padding: 5px 12px;
+    border-radius: 5px;
+    font-size: 11px;
+    font-weight: bold;
+    color: #333;
+    border: 1px solid #ccc;
+    margin-bottom: 5px;
+}
+
+/* --- PERBAIKAN JARAK FOOTER --- */
+
+/* Menimpa padding bawaan khusus untuk section team */
+#team.section-container {
+    padding-bottom: 50px !important; /* Mengurangi padding bawah dari 100px jadi 50px */
+}
+
+/* Memastikan footer tidak terdorong flexbox */
+body > footer {
+    margin-top: 0 !important;
+}
+
+/* Class bantuan jika ingin mepet sekali */
+.no-bottom-padding {
+    padding-bottom: 20px !important;
+}
